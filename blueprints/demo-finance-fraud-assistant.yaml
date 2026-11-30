@@ -232,78 +232,30 @@ customization:
           background-color: '#6b4e00'
   layout:
     cards:
-      - name: stack1
-        display_name: Overview
-        type: stack-card
-        height: 2.7
-        items:
-          - name: app_status
-            display_name: '{{ environment.name }}'
-            status: '{% if environment.status == "Active" %}positive{% elsif environment.status == "Ended" or environment.status == "Force Ended" %}inactive{% elsif environment.status == "Launching" or environment.status == "Terminating" or environment.status == "Updating" %}info{% else %}warning{% endif %}'
-            type: icon-card
-            image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-finance-fraud-assistant.svg
-            data:
-              - name: Industry
-                value: Finance
-              - name: Model
-                value: '{{ inputs.model }}'
-          - name: deployment_status
-            display_name: Deployment Status
-            type: deployment-card
-            height: 1.8
-      - name: access
-        display_name: Access
-        type: data-card
-        height: 2.7
-        data:
-          - name: Application
-            action:
-              icon: Link
-              label: Open app
-              url: '{{ outputs["App URL"] }}'
-            value: '{{ outputs["App URL"] }}'
-          - name: AI Gateway (shared)
-            value: '{{ outputs["AI Gateway"] }}'
-          - name: Data source
-            value: '{{ outputs["Data source"] }}'
-      - name: Solution
-        type: blueprint-card
-        height: 2.7
-        size: 2
-        blueprint: '{{ environment.blueprint.name }}'
       - name: ai_security
         display_name: AI Security Posture
         status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
         type: status-card
-        height: 2.2
+        height: 2.7
         data:
-          - name: Policy
+          - name: 'Policy'
             value: '{{ outputs["Guardrail policy"] }}'
-          - name: Guardrails
+          - name: 'Guardrails'
             value: 'PCI-DSS data masking, prompt-injection and PII leakage blocked'
       - name: business_value
-        display_name: Business Value (illustrative)
+        display_name: Business Value and ROI (illustrative)
         type: data-card
-        height: 2.2
+        height: 2.7
         data:
-          - name: Case triage time
+          - name: 'Case triage time'
             value: '-60% (45 to 18 min per alert)'
-          - name: False-positive review
+          - name: 'False-positive review'
             value: '-35% analyst effort'
-          - name: Audit readiness
+          - name: 'Audit readiness'
             value: '100% of prompts logged and evaluated'
-      - name: cost_estimate
-        display_name: Estimated Cost and ROI (illustrative)
-        type: data-card
-        height: 2.2
-        data:
-          - name: Users
-            value: '{{ inputs.users }}'
-          - name: Estimated run cost per hour
-            value: '{% if inputs.users == "200" %}$3.60{% elsif inputs.users == "50" %}$1.10{% else %}$0.42{% endif %}'
-          - name: Estimated monthly cost
+          - name: 'Estimated monthly cost'
             value: '{% if inputs.users == "200" %}$2,630{% elsif inputs.users == "50" %}$800{% else %}$310{% endif %}'
-          - name: Estimated monthly value
+          - name: 'Estimated monthly value'
             value: '{% if inputs.users == "200" %}$82,000{% elsif inputs.users == "50" %}$20,500{% else %}$4,100{% endif %}'
       - name: architecture
         display_name: Reference Architecture
@@ -311,12 +263,3 @@ customization:
         height: 3.2
         size: 4
         image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-finance-fraud-assistant-architecture.svg
-        data:
-          - name: Orchestrated by
-            value: Cisco Stack Automation
-          - name: Secured by
-            value: Cisco AI Defense
-          - name: Governed through
-            value: LiteLLM gateway with per-environment virtual keys
-          - name: Evaluated by
-            value: Galileo
