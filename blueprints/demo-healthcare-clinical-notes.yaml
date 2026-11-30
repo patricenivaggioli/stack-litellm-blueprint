@@ -37,7 +37,7 @@ labels:
 
 env_references:
   ai_platform:
-    labels-selector: 'demo-ai-platform'
+    labels-selector: 'demo-ai-platform:true'
 
 inputs:
   agent:
