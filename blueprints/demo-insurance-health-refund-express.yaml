@@ -235,13 +235,22 @@ customization:
         size: {width: 312, height: 170}
         style:
           background-color: '#6b4e00'
+  canvas-map:
+    nodes:
+      card:overview: {position: {x: 0, y: 0}}
+      detail:cost: {position: {x: 0, y: 228}}
+      card:usage: {position: {x: 0, y: 396}}
+      card:ai_security: {position: {x: 387, y: 0}}
+      detail:ownership: {position: {x: 387, y: 284}}
+      summary:quick-access: {position: {x: 773, y: 0}}
+      summary:inputs: {position: {x: 773, y: 260}}
   layout:
     default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
       - name: usage
         display_name: Usage (last 30 days)
         type: data-card
-        height: 2.7
+        height: 3.5
         data:
           - name: 'Sessions'
             value: '{% if inputs.users == "200" %}18,000{% elsif inputs.users == "50" %}4,500{% else %}900{% endif %}'
