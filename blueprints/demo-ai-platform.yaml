@@ -89,6 +89,7 @@ grains:
 
 customization:
   layout:
+    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
       - name: services
         display_name: Shared Services

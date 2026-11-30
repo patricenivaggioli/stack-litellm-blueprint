@@ -236,7 +236,21 @@ customization:
         style:
           background-color: '#6b4e00'
   layout:
+    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
+      - name: usage
+        display_name: Usage (last 30 days)
+        type: data-card
+        height: 2.7
+        data:
+          - name: 'Sessions'
+            value: '{% if inputs.users == "200" %}8,400{% elsif inputs.users == "50" %}2,100{% else %}420{% endif %}'
+          - name: 'Policyholders alerted'
+            value: '{% if inputs.users == "200" %}368,000{% elsif inputs.users == "50" %}92,000{% else %}18,400{% endif %}'
+          - name: 'Adjusters pre-assigned'
+            value: '{% if inputs.users == "200" %}5,200{% elsif inputs.users == "50" %}1,300{% else %}260{% endif %}'
+          - name: 'Claims forecast'
+            value: '{% if inputs.users == "200" %}58,000{% elsif inputs.users == "50" %}14,500{% else %}2,900{% endif %}'
       - name: ai_security
         display_name: AI Security Posture
         status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
@@ -247,24 +261,3 @@ customization:
             value: '{{ outputs["Guardrail policy"] }}'
           - name: 'Guardrails'
             value: 'Outbound SMS and email checked for safety and tone, PII masking'
-      - name: business_value
-        display_name: Business Value and ROI (illustrative)
-        type: data-card
-        height: 2.7
-        data:
-          - name: 'Policyholders alerted'
-            value: 'up to 48 h before the event'
-          - name: 'Adjusters pre-assigned'
-            value: '80% of expected claims'
-          - name: 'Surge backlog'
-            value: '-30%'
-          - name: 'Estimated monthly cost'
-            value: '{% if inputs.users == "200" %}€3,400{% elsif inputs.users == "50" %}€1,000{% else %}€390{% endif %}'
-          - name: 'Estimated monthly value'
-            value: '{% if inputs.users == "200" %}€120,000{% elsif inputs.users == "50" %}€30,000{% else %}€6,000{% endif %}'
-      - name: architecture
-        display_name: Reference Architecture
-        type: image-card
-        height: 3.2
-        size: 4
-        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-insurance-hail-disaster-playbook-architecture.svg

@@ -231,7 +231,21 @@ customization:
         style:
           background-color: '#6b4e00'
   layout:
+    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
+      - name: usage
+        display_name: Usage (last 30 days)
+        type: data-card
+        height: 2.7
+        data:
+          - name: 'Sessions'
+            value: '{% if inputs.users == "200" %}24,800{% elsif inputs.users == "50" %}6,200{% else %}1,240{% endif %}'
+          - name: 'Alerts investigated'
+            value: '{% if inputs.users == "200" %}17,200{% elsif inputs.users == "50" %}4,300{% else %}860{% endif %}'
+          - name: 'Case notes drafted'
+            value: '{% if inputs.users == "200" %}12,200{% elsif inputs.users == "50" %}3,050{% else %}610{% endif %}'
+          - name: 'Guardrail blocks'
+            value: '{% if inputs.users == "200" %}740{% elsif inputs.users == "50" %}185{% else %}37{% endif %}'
       - name: ai_security
         display_name: AI Security Posture
         status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
@@ -242,24 +256,3 @@ customization:
             value: '{{ outputs["Guardrail policy"] }}'
           - name: 'Guardrails'
             value: 'PCI-DSS data masking, prompt-injection and PII leakage blocked'
-      - name: business_value
-        display_name: Business Value and ROI (illustrative)
-        type: data-card
-        height: 2.7
-        data:
-          - name: 'Case triage time'
-            value: '-60% (45 to 18 min per alert)'
-          - name: 'False-positive review'
-            value: '-35% analyst effort'
-          - name: 'Audit readiness'
-            value: '100% of prompts logged and evaluated'
-          - name: 'Estimated monthly cost'
-            value: '{% if inputs.users == "200" %}$2,630{% elsif inputs.users == "50" %}$800{% else %}$310{% endif %}'
-          - name: 'Estimated monthly value'
-            value: '{% if inputs.users == "200" %}$82,000{% elsif inputs.users == "50" %}$20,500{% else %}$4,100{% endif %}'
-      - name: architecture
-        display_name: Reference Architecture
-        type: image-card
-        height: 3.2
-        size: 4
-        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-finance-fraud-assistant-architecture.svg

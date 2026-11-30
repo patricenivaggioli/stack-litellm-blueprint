@@ -236,7 +236,21 @@ customization:
         style:
           background-color: '#6b4e00'
   layout:
+    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
+      - name: usage
+        display_name: Usage (last 30 days)
+        type: data-card
+        height: 2.7
+        data:
+          - name: 'Sessions'
+            value: '{% if inputs.users == "200" %}26,000{% elsif inputs.users == "50" %}6,500{% else %}1,300{% endif %}'
+          - name: 'Claims triaged'
+            value: '{% if inputs.users == "200" %}62,000{% elsif inputs.users == "50" %}15,500{% else %}3,100{% endif %}'
+          - name: 'Fraud flags raised'
+            value: '{% if inputs.users == "200" %}1,920{% elsif inputs.users == "50" %}480{% else %}96{% endif %}'
+          - name: 'Recourse opportunities'
+            value: '{% if inputs.users == "200" %}2,800{% elsif inputs.users == "50" %}700{% else %}140{% endif %}'
       - name: ai_security
         display_name: AI Security Posture
         status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
@@ -247,24 +261,3 @@ customization:
             value: '{{ outputs["Guardrail policy"] }}'
           - name: 'Guardrails'
             value: 'PII masking on claim narratives, every routing decision logged for audit'
-      - name: business_value
-        display_name: Business Value and ROI (illustrative)
-        type: data-card
-        height: 2.7
-        data:
-          - name: 'Intake to handler'
-            value: '2 days to under 1 minute'
-          - name: 'Recourse recovered'
-            value: '+12%'
-          - name: 'Fraud signals'
-            value: 'surfaced 3x earlier'
-          - name: 'Estimated monthly cost'
-            value: '{% if inputs.users == "200" %}€2,600{% elsif inputs.users == "50" %}€790{% else %}€310{% endif %}'
-          - name: 'Estimated monthly value'
-            value: '{% if inputs.users == "200" %}€88,000{% elsif inputs.users == "50" %}€22,000{% else %}€4,400{% endif %}'
-      - name: architecture
-        display_name: Reference Architecture
-        type: image-card
-        height: 3.2
-        size: 4
-        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-insurance-claims-triage-architecture.svg

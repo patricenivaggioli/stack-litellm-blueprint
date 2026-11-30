@@ -231,7 +231,21 @@ customization:
         style:
           background-color: '#6b4e00'
   layout:
+    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
+      - name: usage
+        display_name: Usage (last 30 days)
+        type: data-card
+        height: 2.7
+        data:
+          - name: 'Sessions'
+            value: '{% if inputs.users == "200" %}30,400{% elsif inputs.users == "50" %}7,600{% else %}1,520{% endif %}'
+          - name: 'Notes summarized'
+            value: '{% if inputs.users == "200" %}46,000{% elsif inputs.users == "50" %}11,500{% else %}2,300{% endif %}'
+          - name: 'Discharge letters drafted'
+            value: '{% if inputs.users == "200" %}12,800{% elsif inputs.users == "50" %}3,200{% else %}640{% endif %}'
+          - name: 'PHI redactions'
+            value: '{% if inputs.users == "200" %}82,000{% elsif inputs.users == "50" %}20,500{% else %}4,100{% endif %}'
       - name: ai_security
         display_name: AI Security Posture
         status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
@@ -242,24 +256,3 @@ customization:
             value: '{{ outputs["Guardrail policy"] }}'
           - name: 'Guardrails'
             value: 'HIPAA / GDPR PHI redaction, medical-advice hallucination checks'
-      - name: business_value
-        display_name: Business Value and ROI (illustrative)
-        type: data-card
-        height: 2.7
-        data:
-          - name: 'Documentation time'
-            value: '-40% per discharge letter'
-          - name: 'Clinician time returned'
-            value: '~1.5 h per clinician per week'
-          - name: 'Compliance'
-            value: 'PHI never leaves the hospital boundary'
-          - name: 'Estimated monthly cost'
-            value: '{% if inputs.users == "200" %}$2,850{% elsif inputs.users == "50" %}$880{% else %}$330{% endif %}'
-          - name: 'Estimated monthly value'
-            value: '{% if inputs.users == "200" %}$130,000{% elsif inputs.users == "50" %}$32,000{% else %}$6,500{% endif %}'
-      - name: architecture
-        display_name: Reference Architecture
-        type: image-card
-        height: 3.2
-        size: 4
-        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-healthcare-clinical-notes-architecture.svg

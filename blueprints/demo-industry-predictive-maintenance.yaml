@@ -231,7 +231,21 @@ customization:
         style:
           background-color: '#6b4e00'
   layout:
+    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
+      - name: usage
+        display_name: Usage (last 30 days)
+        type: data-card
+        height: 2.7
+        data:
+          - name: 'Sessions'
+            value: '{% if inputs.users == "200" %}19,600{% elsif inputs.users == "50" %}4,900{% else %}980{% endif %}'
+          - name: 'Anomalies explained'
+            value: '{% if inputs.users == "200" %}27,000{% elsif inputs.users == "50" %}6,750{% else %}1,350{% endif %}'
+          - name: 'Work orders completed'
+            value: '{% if inputs.users == "200" %}8,200{% elsif inputs.users == "50" %}2,050{% else %}410{% endif %}'
+          - name: 'Guardrail blocks'
+            value: '{% if inputs.users == "200" %}240{% elsif inputs.users == "50" %}60{% else %}12{% endif %}'
       - name: ai_security
         display_name: AI Security Posture
         status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
@@ -242,24 +256,3 @@ customization:
             value: '{{ outputs["Guardrail policy"] }}'
           - name: 'Guardrails'
             value: 'OT network segmentation respected, unsafe-action prompts blocked'
-      - name: business_value
-        display_name: Business Value and ROI (illustrative)
-        type: data-card
-        height: 2.7
-        data:
-          - name: 'Unplanned downtime'
-            value: '-25% on monitored lines'
-          - name: 'Mean time to repair'
-            value: '-30% with guided procedures'
-          - name: 'Knowledge capture'
-            value: 'Manuals + tickets searchable in seconds'
-          - name: 'Estimated monthly cost'
-            value: '{% if inputs.users == "200" %}$2,260{% elsif inputs.users == "50" %}$690{% else %}$280{% endif %}'
-          - name: 'Estimated monthly value'
-            value: '{% if inputs.users == "200" %}$180,000{% elsif inputs.users == "50" %}$45,000{% else %}$9,000{% endif %}'
-      - name: architecture
-        display_name: Reference Architecture
-        type: image-card
-        height: 3.2
-        size: 4
-        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-industry-predictive-maintenance-architecture.svg

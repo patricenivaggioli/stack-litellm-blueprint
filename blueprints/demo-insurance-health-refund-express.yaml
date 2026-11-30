@@ -236,7 +236,21 @@ customization:
         style:
           background-color: '#6b4e00'
   layout:
+    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
     cards:
+      - name: usage
+        display_name: Usage (last 30 days)
+        type: data-card
+        height: 2.7
+        data:
+          - name: 'Sessions'
+            value: '{% if inputs.users == "200" %}18,000{% elsif inputs.users == "50" %}4,500{% else %}900{% endif %}'
+          - name: 'Refunds completed'
+            value: '{% if inputs.users == "200" %}92,000{% elsif inputs.users == "50" %}23,000{% else %}4,600{% endif %}'
+          - name: 'Paid automatically'
+            value: '{% if inputs.users == "200" %}38,000{% elsif inputs.users == "50" %}9,500{% else %}1,900{% endif %}'
+          - name: 'Flagged for review'
+            value: '{% if inputs.users == "200" %}6,200{% elsif inputs.users == "50" %}1,550{% else %}310{% endif %}'
       - name: ai_security
         display_name: AI Security Posture
         status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
@@ -247,24 +261,3 @@ customization:
             value: '{{ outputs["Guardrail policy"] }}'
           - name: 'Guardrails'
             value: 'Strict access control on health data, identifiers redacted before any model call'
-      - name: business_value
-        display_name: Business Value and ROI (illustrative)
-        type: data-card
-        height: 2.7
-        data:
-          - name: 'Fully automated refunds'
-            value: '15% to 40%+'
-          - name: 'Refund lead time'
-            value: '7 days to 24 hours'
-          - name: 'Quote anomalies'
-            value: 'flagged before payment'
-          - name: 'Estimated monthly cost'
-            value: '{% if inputs.users == "200" %}€3,100{% elsif inputs.users == "50" %}€940{% else %}€360{% endif %}'
-          - name: 'Estimated monthly value'
-            value: '{% if inputs.users == "200" %}€102,000{% elsif inputs.users == "50" %}€25,500{% else %}€5,100{% endif %}'
-      - name: architecture
-        display_name: Reference Architecture
-        type: image-card
-        height: 3.2
-        size: 4
-        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-insurance-health-refund-express-architecture.svg
