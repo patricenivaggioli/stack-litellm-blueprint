@@ -239,7 +239,7 @@ customization:
     nodes:
       card:overview: {position: {x: 0, y: 0}}
       card:cost_estimate: {position: {x: 0, y: 228}}
-      card:usage: {position: {x: 0, y: 455}}
+      card:usage: {position: {x: 0, y: 522}}
       card:ai_security: {position: {x: 387, y: 0}}
       detail:ownership: {position: {x: 387, y: 284}}
       summary:quick-access: {position: {x: 773, y: 0}}
@@ -250,7 +250,7 @@ customization:
       - name: cost_estimate
         display_name: Cost (per month, illustrative)
         type: data-card
-        height: 2.2
+        height: 2.8
         data:
           - name: 'Estimated Cost'
             value: '{% if inputs.users == "200" %}€3,100{% elsif inputs.users == "50" %}€940{% else %}€360{% endif %}'
