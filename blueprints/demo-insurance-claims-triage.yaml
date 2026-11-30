@@ -238,15 +238,26 @@ customization:
   canvas-map:
     nodes:
       card:overview: {position: {x: 0, y: 0}}
-      detail:cost: {position: {x: 0, y: 228}}
-      card:usage: {position: {x: 0, y: 396}}
+      card:cost_estimate: {position: {x: 0, y: 228}}
+      card:usage: {position: {x: 0, y: 455}}
       card:ai_security: {position: {x: 387, y: 0}}
       detail:ownership: {position: {x: 387, y: 284}}
       summary:quick-access: {position: {x: 773, y: 0}}
       summary:inputs: {position: {x: 773, y: 260}}
   layout:
-    default_cards: [overview, ownership, git-file, cost, quick-access, inputs, workflows, resources]
+    default_cards: [overview, ownership, git-file, quick-access, inputs, workflows, resources]
     cards:
+      - name: cost_estimate
+        display_name: Cost (per month, illustrative)
+        type: data-card
+        height: 2.2
+        data:
+          - name: 'Estimated Cost'
+            value: '{% if inputs.users == "200" %}€2,600{% elsif inputs.users == "50" %}€790{% else %}€310{% endif %}'
+          - name: 'Potential Savings'
+            value: '{% if inputs.users == "200" %}€88,000{% elsif inputs.users == "50" %}€22,000{% else %}€4,400{% endif %}'
+          - name: 'Return on cost'
+            value: '{% if inputs.users == "200" %}34x{% elsif inputs.users == "50" %}28x{% else %}14x{% endif %}'
       - name: usage
         display_name: Usage (last 30 days)
         type: data-card
