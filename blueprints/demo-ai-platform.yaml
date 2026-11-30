@@ -5,10 +5,7 @@ description: >-
 
 instructions:
   text: |
-    **Demo catalog entry - simulated deployment.**
-    Launch this once, then **publish** the environment so the industry demo apps
-    (Finance, Industry, Healthcare, Media) can connect to it. Their deployments then
-    show a connection to this platform. Every grain only prints progress messages.
+    Demo catalog entry - simulated deployment. Launch this once, then publish the environment so the industry demo apps (Finance, Industry, Healthcare, Media) can connect to it. Their deployments then show a connection to this platform. Every grain only prints progress messages.
 
 metadata:
   display-name: 'Demo AI Platform (shared services demo)'

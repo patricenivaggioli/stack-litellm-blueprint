@@ -6,19 +6,14 @@ description: >-
 
 instructions:
   text: |
-    **Demo catalog entry - simulated deployment.**
-    This item shows how a Finance AI application is delivered with Cisco Stack Automation.
-    Every grain is a shell step that only prints progress messages and returns illustrative
-    values, so the Orchestration view, canvas and dashboard are populated without creating
-    any cloud or cluster resources. End the environment when done.
+    Demo catalog entry - simulated deployment. This item shows how a Finance AI application is delivered with Cisco Stack Automation. Every grain is a shell step that only prints progress messages and returns illustrative values, so the Orchestration view, canvas and dashboard are populated without creating any cloud or cluster resources. End the environment when done.
 
-    Requires a running **Demo AI Platform** environment (published) - it appears as the
-    *AI Platform* deployment connection.
+    Requires a running Demo AI Platform environment (published) - it appears as the AI Platform deployment connection.
 
     Illustrated capabilities:
-    - Transaction anomaly summaries
-    - Case-note drafting
-    - PII-aware prompts with AI Defense
+    • Transaction anomaly summaries
+    • Case-note drafting
+    • PII-aware prompts with AI Defense
 
 metadata:
   display-name: 'Fraud Investigation Assistant (Finance demo)'
@@ -185,46 +180,56 @@ customization:
     initial-map-view: custom
     annotations-visible: true
     nodes:
-      core-banking-connector:
-        type: grain
-        position: {x: 0, y: 260}
       ai-defense-policy:
         type: grain
-        position: {x: 0, y: 40}
+        position: {x: 0, y: 60}
       litellm-virtual-key:
         type: grain
-        position: {x: 320, y: 40}
+        position: {x: 340, y: 60}
+      core-banking-connector:
+        type: grain
+        position: {x: 0, y: 320}
       fraud-assistant-app:
         type: grain
-        position: {x: 640, y: 150}
+        position: {x: 680, y: 320}
       galileo-evaluation:
         type: grain
-        position: {x: 960, y: 150}
-      Note-value:
-        type: note
-        content: 'Case triage time: -60% (45 to 18 min per alert)'
-        position: {x: 960, y: 330}
+        position: {x: 1060, y: 60}
+      Rect-platform:
+        type: rectangle
+        content: 'AI Platform services (Cisco AI Defense + LiteLLM)'
+        position: {x: -30, y: 20}
+        size: {width: 652, height: 170}
         style:
-          background-color: '#fff4c2'
+          background-color: '#00bceb'
+      Rect-app:
+        type: rectangle
+        content: 'Finance application'
+        position: {x: -30, y: 280}
+        size: {width: 992, height: 170}
+        style:
+          background-color: '#1f6feb'
+      Rect-observability:
+        type: rectangle
+        content: 'Evaluation and observability (Galileo)'
+        position: {x: 1030, y: 20}
+        size: {width: 312, height: 170}
+        style:
+          background-color: '#f59e0b'
       Note-security:
         type: note
         content: 'Secured by Cisco AI Defense - PCI-DSS data masking, prompt-injection and PII leakage blocked'
-        position: {x: 160, y: -140}
+        position: {x: -30, y: -150}
+        size: {width: 652, height: 120}
         style:
-          background-color: '#d9f4fc'
-    groups:
-      ai-platform:
-        name: AI Platform services (Cisco AI Defense + LiteLLM)
-        color: '#00bceb'
-        grains: [ai-defense-policy, litellm-virtual-key]
-      industry-app:
-        name: Finance application
-        color: '#1f6feb'
-        grains: [core-banking-connector, fraud-assistant-app]
-      observability:
-        name: Evaluation and observability (Galileo)
-        color: '#f59e0b'
-        grains: [galileo-evaluation]
+          background-color: '#0b4f6c'
+      Note-value:
+        type: note
+        content: 'Case triage time: -60% (45 to 18 min per alert)'
+        position: {x: 1030, y: 280}
+        size: {width: 312, height: 170}
+        style:
+          background-color: '#6b4e00'
   layout:
     cards:
       - name: stack1
