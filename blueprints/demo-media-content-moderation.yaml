@@ -1,0 +1,56 @@
+spec_version: 2
+description: >-
+  [Demo only - deploys nothing] Studio that classifies user-generated content and drafts moderation decisions for editors.
+  Catalog example for the Media industry; launching creates an empty environment.
+
+instructions:
+  text: |
+    **Demo catalog entry - nothing is deployed.**
+    This item illustrates how a Media AI application could be offered in the
+    Solution Hub. It has no grains: launching it creates an empty environment
+    that consumes no cluster or cloud resources. End the environment when done.
+
+    Illustrated capabilities:
+    - Content classification
+    - Moderation decision drafts
+    - Harmful-content filtering with AI Defense
+
+metadata:
+  display-name: 'Content Moderation Studio (Media demo)'
+  self-service: true
+  blueprint-labels:
+    - key: Category
+      value: Demo
+    - key: Industry
+      value: Media
+  icon:
+    path: graphics/demo-media-content-moderation.svg
+
+labels:
+  - category: demo
+  - industry: media
+
+inputs:
+  model:
+    type: string
+    default: mistral-small
+    allowed-values:
+      - mistral-small
+      - gpt-4o-mini
+    description: Illustrative model choice. Not used; nothing is deployed.
+  users:
+    type: string
+    default: '10'
+    allowed-values: ['10', '50', '200']
+    description: Illustrative number of users. Not used; nothing is deployed.
+
+outputs:
+  Status:
+    value: 'Demo only - no resources were deployed'
+    quick: true
+  Example URL:
+    value: 'https://moderation-studio.example.com'
+    kind: link
+    quick: true
+  Selected model:
+    value: '{{ .inputs.model }}'

@@ -1,0 +1,56 @@
+spec_version: 2
+description: >-
+  [Demo only - deploys nothing] AI assistant that summarizes suspicious transactions and drafts case notes for fraud analysts.
+  Catalog example for the Finance industry; launching creates an empty environment.
+
+instructions:
+  text: |
+    **Demo catalog entry - nothing is deployed.**
+    This item illustrates how a Finance AI application could be offered in the
+    Solution Hub. It has no grains: launching it creates an empty environment
+    that consumes no cluster or cloud resources. End the environment when done.
+
+    Illustrated capabilities:
+    - Transaction anomaly summaries
+    - Case-note drafting
+    - PII-aware prompts with AI Defense
+
+metadata:
+  display-name: 'Fraud Investigation Assistant (Finance demo)'
+  self-service: true
+  blueprint-labels:
+    - key: Category
+      value: Demo
+    - key: Industry
+      value: Finance
+  icon:
+    path: graphics/demo-finance-fraud-assistant.svg
+
+labels:
+  - category: demo
+  - industry: finance
+
+inputs:
+  model:
+    type: string
+    default: mistral-small
+    allowed-values:
+      - mistral-small
+      - gpt-4o-mini
+    description: Illustrative model choice. Not used; nothing is deployed.
+  users:
+    type: string
+    default: '10'
+    allowed-values: ['10', '50', '200']
+    description: Illustrative number of users. Not used; nothing is deployed.
+
+outputs:
+  Status:
+    value: 'Demo only - no resources were deployed'
+    quick: true
+  Example URL:
+    value: 'https://fraud-assistant.example.com'
+    kind: link
+    quick: true
+  Selected model:
+    value: '{{ .inputs.model }}'

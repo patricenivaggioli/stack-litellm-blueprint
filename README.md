@@ -11,6 +11,7 @@ It also provides a separate blueprint for a managed Cisco AI Defense MCP Gateway
 - `scripts/get-route-url.sh`: Reads the admitted OpenShift Route host for the Torque output.
 - `blueprints/ai-defense-mcp-gateway.yaml`: Provisions an AI Defense MCPGateway connection protected by Duo.
 - `scripts/manage-ai-defense-mcp-gateway.py`: Creates, queries, and deletes only the connection owned by that Torque environment.
+- `blueprints/demo-*.yaml` and `graphics/demo-*.svg`: Solution Hub examples for Finance, Industry, Healthcare, and Media. They have no grains, so launching one creates an empty environment and deploys nothing.
 
 ## AI Defense MCP Gateway service
 

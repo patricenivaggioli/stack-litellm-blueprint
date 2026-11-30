@@ -1,0 +1,56 @@
+spec_version: 2
+description: >-
+  [Demo only - deploys nothing] Assistant that summarizes clinical notes and highlights follow-up actions for care teams.
+  Catalog example for the Healthcare industry; launching creates an empty environment.
+
+instructions:
+  text: |
+    **Demo catalog entry - nothing is deployed.**
+    This item illustrates how a Healthcare AI application could be offered in the
+    Solution Hub. It has no grains: launching it creates an empty environment
+    that consumes no cluster or cloud resources. End the environment when done.
+
+    Illustrated capabilities:
+    - Visit-note summaries
+    - Follow-up action extraction
+    - PHI protection with AI Defense
+
+metadata:
+  display-name: 'Clinical Notes Summarizer (Healthcare demo)'
+  self-service: true
+  blueprint-labels:
+    - key: Category
+      value: Demo
+    - key: Industry
+      value: Healthcare
+  icon:
+    path: graphics/demo-healthcare-clinical-notes.svg
+
+labels:
+  - category: demo
+  - industry: healthcare
+
+inputs:
+  model:
+    type: string
+    default: mistral-small
+    allowed-values:
+      - mistral-small
+      - llama-3.1-8b-instruct
+    description: Illustrative model choice. Not used; nothing is deployed.
+  users:
+    type: string
+    default: '10'
+    allowed-values: ['10', '50', '200']
+    description: Illustrative number of users. Not used; nothing is deployed.
+
+outputs:
+  Status:
+    value: 'Demo only - no resources were deployed'
+    quick: true
+  Example URL:
+    value: 'https://clinical-notes.example.com'
+    kind: link
+    quick: true
+  Selected model:
+    value: '{{ .inputs.model }}'

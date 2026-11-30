@@ -1,0 +1,56 @@
+spec_version: 2
+description: >-
+  [Demo only - deploys nothing] Copilot that explains sensor alerts and recommends maintenance actions for production lines.
+  Catalog example for the Industry industry; launching creates an empty environment.
+
+instructions:
+  text: |
+    **Demo catalog entry - nothing is deployed.**
+    This item illustrates how a Industry AI application could be offered in the
+    Solution Hub. It has no grains: launching it creates an empty environment
+    that consumes no cluster or cloud resources. End the environment when done.
+
+    Illustrated capabilities:
+    - Sensor alert explanations
+    - Maintenance work-order drafts
+    - Equipment manual Q&A
+
+metadata:
+  display-name: 'Predictive Maintenance Copilot (Industry demo)'
+  self-service: true
+  blueprint-labels:
+    - key: Category
+      value: Demo
+    - key: Industry
+      value: Industry
+  icon:
+    path: graphics/demo-industry-predictive-maintenance.svg
+
+labels:
+  - category: demo
+  - industry: industry
+
+inputs:
+  model:
+    type: string
+    default: mistral-small
+    allowed-values:
+      - mistral-small
+      - llama-3.1-8b-instruct
+    description: Illustrative model choice. Not used; nothing is deployed.
+  users:
+    type: string
+    default: '10'
+    allowed-values: ['10', '50', '200']
+    description: Illustrative number of users. Not used; nothing is deployed.
+
+outputs:
+  Status:
+    value: 'Demo only - no resources were deployed'
+    quick: true
+  Example URL:
+    value: 'https://maintenance-copilot.example.com'
+    kind: link
+    quick: true
+  Selected model:
+    value: '{{ .inputs.model }}'
