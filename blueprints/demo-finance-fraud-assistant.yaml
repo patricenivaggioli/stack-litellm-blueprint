@@ -197,7 +197,7 @@ customization:
         position: {x: 1060, y: 60}
       Rect-platform:
         type: rectangle
-        content: 'AI Platform services (Cisco AI Defense + LiteLLM)'
+        content: 'AI Platform'
         position: {x: -30, y: 20}
         size: {width: 652, height: 170}
         style:
@@ -211,7 +211,7 @@ customization:
           background-color: '#1f6feb'
       Rect-observability:
         type: rectangle
-        content: 'Evaluation and observability (Galileo)'
+        content: 'Observability'
         position: {x: 1030, y: 20}
         size: {width: 312, height: 170}
         style:
