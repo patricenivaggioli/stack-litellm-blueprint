@@ -1,19 +1,24 @@
 spec_version: 2
 description: >-
-  [Demo only - deploys nothing] Studio that classifies user-generated content and drafts moderation decisions for editors.
-  Catalog example for the Media industry; launching creates an empty environment.
+  [Demo - simulated] Assists moderators with policy-aware classification and explanation of user-generated content.
+  Catalog example for the Media industry. All components are simulated by shell grains that only
+  print messages; no infrastructure or application is deployed.
 
 instructions:
   text: |
-    **Demo catalog entry - nothing is deployed.**
-    This item illustrates how a Media AI application could be offered in the
-    Solution Hub. It has no grains: launching it creates an empty environment
-    that consumes no cluster or cloud resources. End the environment when done.
+    **Demo catalog entry - simulated deployment.**
+    This item shows how a Media AI application is delivered with Cisco Stack Automation.
+    Every grain is a shell step that only prints progress messages and returns illustrative
+    values, so the Orchestration view, canvas and dashboard are populated without creating
+    any cloud or cluster resources. End the environment when done.
+
+    Requires a running **Demo AI Platform** environment (published) - it appears as the
+    *AI Platform* deployment connection.
 
     Illustrated capabilities:
-    - Content classification
-    - Moderation decision drafts
-    - Harmful-content filtering with AI Defense
+    - Policy-aware content classification
+    - Moderator decision explanations
+    - Toxicity and brand-safety scoring
 
 metadata:
   display-name: 'Content Moderation Studio (Media demo)'
@@ -30,27 +35,283 @@ labels:
   - category: demo
   - industry: media
 
+env_references:
+  ai_platform:
+    labels-selector: 'demo-ai-platform'
+
 inputs:
+  agent:
+    type: agent
+    default: ocpai-02-london
+    description: Agent that runs the simulated steps (they only print messages).
   model:
     type: string
     default: mistral-small
     allowed-values:
       - mistral-small
       - gpt-4o-mini
-    description: Illustrative model choice. Not used; nothing is deployed.
+    description: Illustrative model exposed through the LiteLLM gateway.
   users:
     type: string
     default: '10'
     allowed-values: ['10', '50', '200']
-    description: Illustrative number of users. Not used; nothing is deployed.
+    description: Illustrative number of users - drives the estimated cost and value figures.
 
 outputs:
-  Status:
-    value: 'Demo only - no resources were deployed'
-    quick: true
-  Example URL:
-    value: 'https://moderation-studio.example.com'
+  App URL:
+    value: '{{ .grains.moderation-studio-app.activities.deploy.commands.run.outputs.app_url }}'
     kind: link
     quick: true
+  AI Gateway:
+    value: '{{ .env_references.ai_platform.outputs.gateway_url }}'
+    kind: link
+    quick: true
+  Guardrail policy:
+    value: '{{ .grains.ai-defense-policy.activities.deploy.commands.run.outputs.policy_name }}'
+  Guardrails:
+    value: '{{ .grains.ai-defense-policy.activities.deploy.commands.run.outputs.guardrails }}'
+  Virtual key:
+    value: '{{ .grains.litellm-virtual-key.activities.deploy.commands.run.outputs.key_alias }}'
+  Galileo log stream:
+    value: '{{ .grains.galileo-evaluation.activities.deploy.commands.run.outputs.log_stream }}'
+  Data source:
+    value: '{{ .grains.ugc-ingest-connector.activities.deploy.commands.run.outputs.records_indexed }}'
   Selected model:
     value: '{{ .inputs.model }}'
+
+grains:
+  ugc-ingest-connector:
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Subscribing to user-generated content queue\" && sleep 2 && echo \"[simulated] Loading community-guidelines policy pack\" && sleep 2 && export records_indexed='1.2M posts per day' && export data_status='connected'"
+              outputs:
+                - records_indexed
+                - data_status
+        destroy:
+          commands:
+            - 'echo "[simulated] ugc-ingest-connector teardown - nothing to remove"'
+
+  ai-defense-policy:
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      env-vars:
+        - GATEWAY_URL: '{{ .env_references.ai_platform.outputs.gateway_url }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Applying AI Defense policy for Media\" && sleep 2 && echo \"[simulated] Enabling prompt-injection, PII and toxicity guardrails\" && sleep 2 && export policy_name='media-ai-guardrails' && export guardrails='prompt-injection, PII, toxicity, jailbreak'"
+              outputs:
+                - policy_name
+                - guardrails
+        destroy:
+          commands:
+            - 'echo "[simulated] ai-defense-policy teardown - nothing to remove"'
+
+  litellm-virtual-key:
+    depends-on: ai-defense-policy
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      env-vars:
+        - GATEWAY_URL: '{{ .env_references.ai_platform.outputs.gateway_url }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Creating scoped LiteLLM virtual key\" && sleep 2 && echo \"[simulated] Setting budget and model allow-list\" && sleep 2 && export key_alias='{{ envId | downcase }}-moderation-studio' && export models='{{ .inputs.model }}'"
+              outputs:
+                - key_alias
+                - models
+        destroy:
+          commands:
+            - 'echo "[simulated] litellm-virtual-key teardown - nothing to remove"'
+
+  moderation-studio-app:
+    depends-on: ugc-ingest-connector, litellm-virtual-key
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Rendering application manifests\" && sleep 2 && echo \"[simulated] Rolling out application pods\" && sleep 2 && export app_url='https://moderation-studio-{{ envId | downcase }}.example.com'"
+              outputs:
+                - app_url
+        destroy:
+          commands:
+            - 'echo "[simulated] moderation-studio-app teardown - nothing to remove"'
+
+  galileo-evaluation:
+    depends-on: moderation-studio-app
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Registering Galileo log stream\" && sleep 2 && echo \"[simulated] Enabling hallucination and groundedness metrics\" && sleep 2 && export log_stream='{{ envId | downcase }}-moderation-studio'"
+              outputs:
+                - log_stream
+        destroy:
+          commands:
+            - 'echo "[simulated] galileo-evaluation teardown - nothing to remove"'
+
+customization:
+  launch-form:
+    steps:
+      tags:
+        visible: false
+      workflows:
+        visible: false
+    sections:
+      - name: Advanced
+        inputs:
+          - name: agent
+  grains-map:
+    initial-map-view: custom
+    annotations-visible: true
+    nodes:
+      ugc-ingest-connector:
+        type: grain
+        position: {x: 0, y: 260}
+      ai-defense-policy:
+        type: grain
+        position: {x: 0, y: 40}
+      litellm-virtual-key:
+        type: grain
+        position: {x: 320, y: 40}
+      moderation-studio-app:
+        type: grain
+        position: {x: 640, y: 150}
+      galileo-evaluation:
+        type: grain
+        position: {x: 960, y: 150}
+      Note-value:
+        type: note
+        content: 'Moderation throughput: 3x items per moderator per hour'
+        position: {x: 960, y: 330}
+        style:
+          background-color: '#fff4c2'
+      Note-security:
+        type: note
+        content: 'Secured by Cisco AI Defense - Toxicity, jailbreak and brand-safety filters on every prompt'
+        position: {x: 160, y: -140}
+        style:
+          background-color: '#d9f4fc'
+    groups:
+      ai-platform:
+        name: AI Platform services (Cisco AI Defense + LiteLLM)
+        color: '#00bceb'
+        grains: [ai-defense-policy, litellm-virtual-key]
+      industry-app:
+        name: Media application
+        color: '#c026d3'
+        grains: [ugc-ingest-connector, moderation-studio-app]
+      observability:
+        name: Evaluation and observability (Galileo)
+        color: '#f59e0b'
+        grains: [galileo-evaluation]
+  layout:
+    cards:
+      - name: stack1
+        display_name: Overview
+        type: stack-card
+        height: 2.7
+        items:
+          - name: app_status
+            display_name: '{{ environment.name }}'
+            status: '{% if environment.status == "Active" %}positive{% elsif environment.status == "Ended" or environment.status == "Force Ended" %}inactive{% elsif environment.status == "Launching" or environment.status == "Terminating" or environment.status == "Updating" %}info{% else %}warning{% endif %}'
+            type: icon-card
+            image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-media-content-moderation.svg
+            data:
+              - name: Industry
+                value: Media
+              - name: Model
+                value: '{{ inputs.model }}'
+          - name: deployment_status
+            display_name: Deployment Status
+            type: deployment-card
+            height: 1.8
+      - name: access
+        display_name: Access
+        type: data-card
+        height: 2.7
+        data:
+          - name: Application
+            action:
+              icon: Link
+              label: Open app
+              url: '{{ outputs["App URL"] }}'
+            value: '{{ outputs["App URL"] }}'
+          - name: AI Gateway (shared)
+            value: '{{ outputs["AI Gateway"] }}'
+          - name: Data source
+            value: '{{ outputs["Data source"] }}'
+      - name: Solution
+        type: blueprint-card
+        height: 2.7
+        size: 2
+        blueprint: '{{ environment.blueprint.name }}'
+      - name: ai_security
+        display_name: AI Security Posture
+        status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
+        type: status-card
+        height: 2.2
+        data:
+          - name: Policy
+            value: '{{ outputs["Guardrail policy"] }}'
+          - name: Guardrails
+            value: 'Toxicity, jailbreak and brand-safety filters on every prompt'
+      - name: business_value
+        display_name: Business Value (illustrative)
+        type: data-card
+        height: 2.2
+        data:
+          - name: Moderation throughput
+            value: '3x items per moderator per hour'
+          - name: Policy consistency
+            value: '+20% inter-moderator agreement'
+          - name: Moderator wellbeing
+            value: 'Less exposure to harmful content'
+      - name: cost_estimate
+        display_name: Estimated Cost and ROI (illustrative)
+        type: data-card
+        height: 2.2
+        data:
+          - name: Users
+            value: '{{ inputs.users }}'
+          - name: Estimated run cost per hour
+            value: '{% if inputs.users == "200" %}$3.40{% elsif inputs.users == "50" %}$1.05{% else %}$0.40{% endif %}'
+          - name: Estimated monthly cost
+            value: '{% if inputs.users == "200" %}$2,480{% elsif inputs.users == "50" %}$770{% else %}$290{% endif %}'
+          - name: Estimated monthly value
+            value: '{% if inputs.users == "200" %}$100,000{% elsif inputs.users == "50" %}$25,000{% else %}$5,000{% endif %}'
+      - name: architecture
+        display_name: Reference Architecture
+        type: image-card
+        height: 3.2
+        size: 4
+        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-media-content-moderation-architecture.svg
+        data:
+          - name: Orchestrated by
+            value: Cisco Stack Automation
+          - name: Secured by
+            value: Cisco AI Defense
+          - name: Governed through
+            value: LiteLLM gateway with per-environment virtual keys
+          - name: Evaluated by
+            value: Galileo

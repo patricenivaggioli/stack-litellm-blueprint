@@ -1,0 +1,128 @@
+spec_version: 2
+description: >-
+  [Demo - simulated] Shared AI platform (LiteLLM gateway, Cisco AI Defense, Galileo) consumed by the
+  industry demo apps through a deployment connection. Shell grains only print messages; nothing is deployed.
+
+instructions:
+  text: |
+    **Demo catalog entry - simulated deployment.**
+    Launch this once, then **publish** the environment so the industry demo apps
+    (Finance, Industry, Healthcare, Media) can connect to it. Their deployments then
+    show a connection to this platform. Every grain only prints progress messages.
+
+metadata:
+  display-name: 'Demo AI Platform (shared services demo)'
+  self-service: true
+  blueprint-labels:
+    - key: Category
+      value: Demo
+  icon:
+    path: graphics/demo-ai-platform.svg
+
+labels:
+  - category: demo
+  - demo-ai-platform: 'true'
+
+inputs:
+  agent:
+    type: agent
+    default: ocpai-02-london
+    description: Agent that runs the simulated steps (they only print messages).
+
+outputs:
+  gateway_url:
+    value: '{{ .grains.litellm-gateway.activities.deploy.commands.run.outputs.gateway_url }}'
+    kind: link
+    quick: true
+  ai_defense_tenant:
+    value: '{{ .grains.ai-defense.activities.deploy.commands.run.outputs.tenant }}'
+  galileo_project:
+    value: '{{ .grains.galileo.activities.deploy.commands.run.outputs.project }}'
+
+grains:
+  ai-defense:
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Connecting to Cisco AI Defense tenant\" && sleep 2 && echo \"[simulated] Loading guardrail policy library\" && sleep 2 && export tenant='cisco-ai-defense-emea'"
+              outputs:
+                - tenant
+        destroy:
+          commands:
+            - 'echo "[simulated] ai-defense teardown - nothing to remove"'
+
+  litellm-gateway:
+    depends-on: ai-defense
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Deploying LiteLLM gateway\" && sleep 2 && echo \"[simulated] Registering private and cloud models\" && sleep 2 && export gateway_url='https://ai-gateway-demo.example.com'"
+              outputs:
+                - gateway_url
+        destroy:
+          commands:
+            - 'echo "[simulated] litellm-gateway teardown - nothing to remove"'
+
+  galileo:
+    depends-on: litellm-gateway
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Creating Galileo project\" && sleep 2 && echo \"[simulated] Configuring evaluation metrics\" && sleep 2 && export project='stack-automation-demos'"
+              outputs:
+                - project
+        destroy:
+          commands:
+            - 'echo "[simulated] galileo teardown - nothing to remove"'
+
+customization:
+  layout:
+    cards:
+      - name: stack1
+        display_name: Overview
+        type: stack-card
+        height: 2.7
+        items:
+          - name: platform_status
+            display_name: '{{ environment.name }}'
+            status: '{% if environment.status == "Active" %}positive{% elsif environment.status == "Ended" or environment.status == "Force Ended" %}inactive{% elsif environment.status == "Launching" or environment.status == "Terminating" or environment.status == "Updating" %}info{% else %}warning{% endif %}'
+            type: icon-card
+            image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-ai-platform.svg
+            data:
+              - name: Role
+                value: Shared AI services for industry demos
+          - name: deployment_status
+            display_name: Deployment Status
+            type: deployment-card
+            height: 1.8
+      - name: services
+        display_name: Shared Services
+        type: data-card
+        height: 2.7
+        data:
+          - name: AI Gateway (LiteLLM)
+            value: '{{ outputs.gateway_url }}'
+          - name: Cisco AI Defense tenant
+            value: '{{ outputs.ai_defense_tenant }}'
+          - name: Galileo project
+            value: '{{ outputs.galileo_project }}'
+      - name: Solution
+        type: blueprint-card
+        height: 2.7
+        size: 2
+        blueprint: '{{ environment.blueprint.name }}'
