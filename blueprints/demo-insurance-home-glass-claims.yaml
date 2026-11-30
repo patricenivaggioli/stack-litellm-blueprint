@@ -16,7 +16,7 @@ instructions:
     • Automatic payment below the settlement limit, human review above
 
 metadata:
-  display-name: 'Home & Glass Claims Autopilot (Insurance demo)'
+  display-name: 'Home & Glass Claims Autopilot'
   self-service: true
   blueprint-labels:
     - key: Category

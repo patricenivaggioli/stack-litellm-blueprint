@@ -16,7 +16,7 @@ instructions:
     • Routing to the right team with a human deciding
 
 metadata:
-  display-name: 'Claims Triage & Fraud Router (Insurance demo)'
+  display-name: 'Claims Triage & Fraud Router'
   self-service: true
   blueprint-labels:
     - key: Category

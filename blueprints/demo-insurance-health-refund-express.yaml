@@ -16,7 +16,7 @@ instructions:
     • Automatic refund or flag for review
 
 metadata:
-  display-name: 'Health Refund Express (Insurance demo)'
+  display-name: 'Health Refund Express'
   self-service: true
   blueprint-labels:
     - key: Category

@@ -16,7 +16,7 @@ instructions:
     • Proactive alerts to exposed policyholders
 
 metadata:
-  display-name: 'Hail Disaster Playbook (Insurance demo)'
+  display-name: 'Hail Disaster Playbook'
   self-service: true
   blueprint-labels:
     - key: Category

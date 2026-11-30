@@ -16,7 +16,7 @@ instructions:
     • Task creation and advice-duty compliance check
 
 metadata:
-  display-name: 'Advisor Post-Call Assistant (Insurance demo)'
+  display-name: 'Advisor Post-Call Assistant'
   self-service: true
   blueprint-labels:
     - key: Category
