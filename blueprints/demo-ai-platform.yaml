@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Shared AI platform (LiteLLM gateway, Cisco AI Defense, Galileo) consumed by the
+  Shared AI platform (LiteLLM gateway, Cisco AI Defense, Galileo) consumed by the
   industry demo apps through a deployment connection. Shell grains only print messages; nothing is deployed.
 
 instructions:

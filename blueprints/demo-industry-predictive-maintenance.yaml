@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Copilot that explains sensor anomalies and recommends maintenance actions for plant engineers.
+  Copilot that explains sensor anomalies and recommends maintenance actions for plant engineers.
   Catalog example for the Industry industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

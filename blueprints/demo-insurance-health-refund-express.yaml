@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Supplementary health refunds for dental and optical quotes and out-of-network care: reads the documents, applies the contract rules and reimburses or flags the file.
+  Supplementary health refunds for dental and optical quotes and out-of-network care: reads the documents, applies the contract rules and reimburses or flags the file.
   Catalog example for the Insurance industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

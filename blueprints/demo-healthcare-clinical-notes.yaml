@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Summarizes clinical notes and discharge letters with PHI protection for care teams.
+  Summarizes clinical notes and discharge letters with PHI protection for care teams.
   Catalog example for the Healthcare industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

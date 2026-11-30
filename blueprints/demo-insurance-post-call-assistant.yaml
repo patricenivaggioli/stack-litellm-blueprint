@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] After each customer call, writes the CRM note, drafts the follow-up letter or email, creates tasks and checks advice-duty compliance.
+  After each customer call, writes the CRM note, drafts the follow-up letter or email, creates tasks and checks advice-duty compliance.
   Catalog example for the Insurance industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

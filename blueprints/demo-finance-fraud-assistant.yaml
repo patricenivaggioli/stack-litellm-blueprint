@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] AI assistant that summarizes suspicious transactions and drafts case notes for fraud analysts.
+  AI assistant that summarizes suspicious transactions and drafts case notes for fraud analysts.
   Catalog example for the Finance industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

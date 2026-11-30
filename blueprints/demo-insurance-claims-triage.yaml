@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Ranks every incoming claim at intake by severity, recourse potential and fraud signals, writes a summary and routes it to the right handler, who keeps the decision.
+  Ranks every incoming claim at intake by severity, recourse potential and fraud signals, writes a summary and routes it to the right handler, who keeps the decision.
   Catalog example for the Insurance industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

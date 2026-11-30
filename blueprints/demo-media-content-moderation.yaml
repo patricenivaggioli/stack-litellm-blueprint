@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Assists moderators with policy-aware classification and explanation of user-generated content.
+  Assists moderators with policy-aware classification and explanation of user-generated content.
   Catalog example for the Media industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

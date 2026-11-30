@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Disaster playbook for hail events: forecasts the claim surge, pre-assigns loss adjusters and repairers, and sends proactive SMS or emails to exposed policyholders.
+  Disaster playbook for hail events: forecasts the claim surge, pre-assigns loss adjusters and repairers, and sends proactive SMS or emails to exposed policyholders.
   Catalog example for the Insurance industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 

@@ -1,6 +1,6 @@
 spec_version: 2
 description: >-
-  [Demo - simulated] Straight-through processing for home and glass-breakage claims: reads photos, invoices and quotes, checks them against the policy and triggers payment, with a human above a set amount.
+  Straight-through processing for home and glass-breakage claims: reads photos, invoices and quotes, checks them against the policy and triggers payment, with a human above a set amount.
   Catalog example for the Insurance industry. All components are simulated by shell grains that only
   print messages; no infrastructure or application is deployed.
 
