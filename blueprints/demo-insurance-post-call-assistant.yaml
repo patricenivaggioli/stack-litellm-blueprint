@@ -1,0 +1,327 @@
+spec_version: 2
+description: >-
+  [Demo - simulated] After each customer call, writes the CRM note, drafts the follow-up letter or email, creates tasks and checks advice-duty compliance.
+  Catalog example for the Insurance industry. All components are simulated by shell grains that only
+  print messages; no infrastructure or application is deployed.
+
+instructions:
+  text: |
+    Demo catalog entry - simulated deployment. This item shows how an Insurance AI application is delivered with Cisco Stack Automation. Every grain is a shell step that only prints progress messages and returns illustrative values, so the Orchestration view, canvas and dashboard are populated without creating any cloud or cluster resources. End the environment when done.
+
+    Requires a running Demo AI Platform environment (published) - it appears as the AI Platform deployment connection.
+
+    Illustrated capabilities:
+    • CRM note from the call transcript
+    • Follow-up letter or email draft
+    • Task creation and advice-duty compliance check
+
+metadata:
+  display-name: 'Advisor Post-Call Assistant (Insurance demo)'
+  self-service: true
+  blueprint-labels:
+    - key: Category
+      value: Demo
+    - key: Industry
+      value: Insurance
+  icon:
+    path: graphics/demo-insurance-post-call-assistant.svg
+
+labels:
+  - category: demo
+  - industry: insurance
+
+env_references:
+  ai_platform:
+    labels-selector: 'demo-ai-platform:true'
+
+inputs:
+  agent:
+    type: agent
+    default: ocpai-02-london
+    description: Agent that runs the simulated steps (they only print messages).
+  model:
+    type: string
+    default: gpt-4o-mini
+    allowed-values:
+      - gpt-4o-mini
+      - mistral-small
+    description: Illustrative model exposed through the LiteLLM gateway (for example Azure OpenAI).
+  crm:
+    type: string
+    default: 'Salesforce'
+    allowed-values: ['Salesforce', 'Microsoft Dynamics']
+    description: 'CRM the notes and tasks are written to (simulated).'
+  users:
+    type: string
+    default: '10'
+    allowed-values: ['10', '50', '200']
+    description: Illustrative number of users - drives the estimated cost and value figures.
+
+outputs:
+  App URL:
+    value: '{{ .grains.post-call-assistant.activities.deploy.commands.run.outputs.app_url }}'
+    kind: link
+    quick: true
+  AI Gateway:
+    value: '{{ .env_references.ai_platform.outputs.gateway_url }}'
+    kind: link
+    quick: true
+  Guardrail policy:
+    value: '{{ .grains.ai-defense-policy.activities.deploy.commands.run.outputs.policy_name }}'
+  Guardrails:
+    value: '{{ .grains.ai-defense-policy.activities.deploy.commands.run.outputs.guardrails }}'
+  Virtual key:
+    value: '{{ .grains.litellm-virtual-key.activities.deploy.commands.run.outputs.key_alias }}'
+  Galileo log stream:
+    value: '{{ .grains.galileo-evaluation.activities.deploy.commands.run.outputs.log_stream }}'
+  Data source:
+    value: '{{ .grains.crm-call-connector.activities.deploy.commands.run.outputs.records_indexed }}'
+  Selected model:
+    value: '{{ .inputs.model }}'
+
+grains:
+  crm-call-connector:
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Connecting to the call-transcript stream\" && sleep 2 && echo \"[simulated] Linking calls to customer records in the CRM\" && sleep 2 && export records_indexed='8,500 calls per week' && export data_status='connected'"
+              outputs:
+                - records_indexed
+                - data_status
+        destroy:
+          commands:
+            - 'echo "[simulated] crm-call-connector teardown - nothing to remove"'
+
+  ai-defense-policy:
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      env-vars:
+        - GATEWAY_URL: '{{ .env_references.ai_platform.outputs.gateway_url }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Applying AI Defense policy for Insurance\" && sleep 2 && echo \"[simulated] Enabling prompt-injection, PII and toxicity guardrails\" && sleep 2 && export policy_name='insurance-ai-guardrails' && export guardrails='prompt-injection, PII, toxicity, jailbreak'"
+              outputs:
+                - policy_name
+                - guardrails
+        destroy:
+          commands:
+            - 'echo "[simulated] ai-defense-policy teardown - nothing to remove"'
+
+  litellm-virtual-key:
+    depends-on: ai-defense-policy
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      env-vars:
+        - GATEWAY_URL: '{{ .env_references.ai_platform.outputs.gateway_url }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Creating scoped LiteLLM virtual key\" && sleep 2 && echo \"[simulated] Setting budget and model allow-list\" && sleep 2 && export key_alias='{{ envId | downcase }}-post-call-assistant' && export models='{{ .inputs.model }}'"
+              outputs:
+                - key_alias
+                - models
+        destroy:
+          commands:
+            - 'echo "[simulated] litellm-virtual-key teardown - nothing to remove"'
+
+  post-call-assistant:
+    depends-on: crm-call-connector, litellm-virtual-key
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Generating CRM notes and follow-up drafts\" && sleep 2 && echo \"[simulated] Enabling advice-duty compliance checks\" && sleep 2 && export app_url='https://post-call-assistant-{{ envId | downcase }}.example.com'"
+              outputs:
+                - app_url
+        destroy:
+          commands:
+            - 'echo "[simulated] post-call-assistant teardown - nothing to remove"'
+
+  galileo-evaluation:
+    depends-on: post-call-assistant
+    kind: shell
+    spec:
+      agent:
+        name: '{{ .inputs.agent }}'
+      activities:
+        deploy:
+          commands:
+            - name: run
+              command: "echo \"[simulated] Registering Galileo log stream\" && sleep 2 && echo \"[simulated] Enabling hallucination and groundedness metrics\" && sleep 2 && export log_stream='{{ envId | downcase }}-post-call-assistant'"
+              outputs:
+                - log_stream
+        destroy:
+          commands:
+            - 'echo "[simulated] galileo-evaluation teardown - nothing to remove"'
+
+customization:
+  launch-form:
+    steps:
+      tags:
+        visible: false
+      workflows:
+        visible: false
+    sections:
+      - name: Advanced
+        inputs:
+          - name: agent
+  grains-map:
+    initial-map-view: custom
+    annotations-visible: true
+    nodes:
+      ai-defense-policy:
+        type: grain
+        position: {x: 0, y: 60}
+      litellm-virtual-key:
+        type: grain
+        position: {x: 340, y: 60}
+      crm-call-connector:
+        type: grain
+        position: {x: 0, y: 320}
+      post-call-assistant:
+        type: grain
+        position: {x: 680, y: 320}
+      galileo-evaluation:
+        type: grain
+        position: {x: 1060, y: 60}
+      Rect-platform:
+        type: rectangle
+        content: 'AI Platform'
+        position: {x: -30, y: 20}
+        size: {width: 652, height: 170}
+        style:
+          background-color: '#00bceb'
+      Rect-app:
+        type: rectangle
+        content: 'Insurance application'
+        position: {x: -30, y: 280}
+        size: {width: 992, height: 170}
+        style:
+          background-color: '#1f6feb'
+      Rect-observability:
+        type: rectangle
+        content: 'Observability'
+        position: {x: 1030, y: 20}
+        size: {width: 312, height: 170}
+        style:
+          background-color: '#f59e0b'
+      Note-security:
+        type: note
+        content: 'Secured by Cisco AI Defense - hallucinated product claims blocked, advice-duty compliance checks, PII masking'
+        position: {x: -30, y: -150}
+        size: {width: 652, height: 120}
+        style:
+          background-color: '#0b4f6c'
+      Note-value:
+        type: note
+        content: 'About 8 minutes saved per call on after-call work'
+        position: {x: 1030, y: 280}
+        size: {width: 312, height: 170}
+        style:
+          background-color: '#6b4e00'
+  layout:
+    cards:
+      - name: stack1
+        display_name: Overview
+        type: stack-card
+        height: 2.7
+        items:
+          - name: app_status
+            display_name: '{{ environment.name }}'
+            status: '{% if environment.status == "Active" %}positive{% elsif environment.status == "Ended" or environment.status == "Force Ended" %}inactive{% elsif environment.status == "Launching" or environment.status == "Terminating" or environment.status == "Updating" %}info{% else %}warning{% endif %}'
+            type: icon-card
+            image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-insurance-post-call-assistant.svg
+            data:
+              - name: Industry
+                value: Insurance
+              - name: Model
+                value: '{{ inputs.model }}'
+              - name: 'CRM'
+                value: '{{ inputs.crm }}'
+          - name: deployment_status
+            display_name: Deployment Status
+            type: deployment-card
+            height: 1.8
+      - name: access
+        display_name: Access
+        type: data-card
+        height: 2.7
+        data:
+          - name: Application
+            action:
+              icon: Link
+              label: Open app
+              url: '{{ outputs["App URL"] }}'
+            value: '{{ outputs["App URL"] }}'
+          - name: AI Gateway (shared)
+            value: '{{ outputs["AI Gateway"] }}'
+          - name: Data source
+            value: '{{ outputs["Data source"] }}'
+      - name: Solution
+        type: blueprint-card
+        height: 2.7
+        size: 2
+        blueprint: '{{ environment.blueprint.name }}'
+      - name: ai_security
+        display_name: AI Security Posture
+        status: '{% if grains.ai-defense-policy.status == "Active" %}positive{% else %}info{% endif %}'
+        type: status-card
+        height: 2.2
+        data:
+          - name: Policy
+            value: '{{ outputs["Guardrail policy"] }}'
+          - name: Guardrails
+            value: 'Hallucinated product claims blocked, advice-duty compliance checks, PII masking'
+      - name: business_value
+        display_name: Business Value (illustrative)
+        type: data-card
+        height: 2.2
+        data:
+          - name: 'After-call work'
+            value: '10 to 2 minutes per call'
+          - name: 'Advice-duty checks'
+            value: '100% of calls'
+          - name: 'Follow-up sent same day'
+            value: '95% of calls'
+      - name: cost_estimate
+        display_name: Estimated Cost and ROI (illustrative)
+        type: data-card
+        height: 2.2
+        data:
+          - name: Users
+            value: '{{ inputs.users }}'
+          - name: Estimated monthly cost
+            value: '{% if inputs.users == "200" %}€2,400{% elsif inputs.users == "50" %}€730{% else %}€290{% endif %}'
+          - name: Estimated monthly value
+            value: '{% if inputs.users == "200" %}€75,000{% elsif inputs.users == "50" %}€19,000{% else %}€3,800{% endif %}'
+      - name: architecture
+        display_name: Reference Architecture
+        type: image-card
+        height: 3.2
+        size: 4
+        image: https://raw.githubusercontent.com/patricenivaggioli/stack-litellm-blueprint/main/graphics/demo-insurance-post-call-assistant-architecture.svg
+        data:
+          - name: Orchestrated by
+            value: Cisco Stack Automation
+          - name: Secured by
+            value: Cisco AI Defense
+          - name: Governed through
+            value: LiteLLM gateway with per-environment virtual keys
+          - name: Evaluated by
+            value: Galileo
